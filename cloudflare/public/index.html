@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>دومينو مصري</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15 9.5a4 4 0 0 1 0 5"/><path d="M17.8 7a7.5 7.5 0 0 1 0 10"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h13a1 1 0 0 1 1 1v17l-3-2.2L13 21l-3-2.2L7 21l-2-1.5z"/><path d="M8.5 8h7M8.5 12h7"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M10 8l-4 4 4 4M6 12h11"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4.2 4.2 0 0 0 6 0l3-3a4.24 4.24 0 1 0-6-6l-1.5 1.5"/><path d="M13.5 10.5a4.2 4.2 0 0 0-6 0l-3 3a4.24 4.24 0 1 0 6 6L12 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.2A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.15 1.15 0 0 0 0-2L8.8 3.8C8 3.3 7 3.9 7 4.8z"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+<div id="toast"></div>
+<div class="wrap" id="scene">
+  <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="glow"></div></div>
+  <div class="dust" id="dust"></div>
+  <div class="felt-mark" aria-hidden="true">دومينو</div>
+
+  <!-- القائمة الرئيسية -->
+  <section id="screen-home">
+    <div class="hud-corner end">
+      <button class="hud-btn" id="rules-btn-home" aria-label="القواعد"><svg class="ic"><use href="#i-rules"/></svg></button>
+    </div>
+    <div class="title-tiles" id="title-tiles"></div>
+    <div class="game-title">
+      <h1>دومينو <span class="gold">مصري</span></h1>
+    </div>
+    <div class="home-chars" id="home-chars"></div>
+    <div class="menu-btns">
+      <button class="gbtn green" id="create-2v2-btn">مجوز</button>
+      <button class="gbtn blue" id="create-1v1-btn">فردي</button>
+      <button class="gbtn gold" id="vs-bot-btn">الجهاز</button>
+    </div>
+    <label class="fill-toggle" aria-label="بوتات"><input type="checkbox" id="fill-bots"><span class="sw"></span> 🤖</label>
+    <div class="home-bottom">
+      <div class="name-plaque">
+        <input type="text" id="name-input" placeholder="الاسم" aria-label="الاسم" maxlength="20" autocomplete="off">
+      </div>
+      <div class="join-ticket">
+        <div class="row">
+          <input type="tel" id="join-code" placeholder="0000" maxlength="4" inputmode="numeric" autocomplete="off">
+          <button class="go" id="join-btn" aria-label="ادخل الغرفة"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- اللوبي: الترابيزة بمقاعدها -->
+  <section id="screen-lobby" class="hidden">
+    <div class="hud-corner start">
+      <button class="hud-btn" id="leave-lobby-btn" aria-label="خروج"><svg class="ic"><use href="#i-exit"/></svg></button>
+    </div>
+    <div class="hang-sign">
+      <div class="board">
+                <div class="room-code-big" id="lobby-code">----</div>
+      </div>
+    </div>
+    <div class="lobby-seats" id="lobby-seats"></div>
+    <div class="lobby-bottom">
+      <div class="lobby-hint" id="lobby-hint"></div>
+      <div class="share-row">
+        <button class="gbtn wood small" id="copy-code-btn" aria-label="نسخ الكود"><svg class="ic"><use href="#i-copy"/></svg></button>
+        <button class="gbtn wood small" id="copy-link-btn" aria-label="نسخ الرابط"><svg class="ic"><use href="#i-link"/></svg></button>
+        <button class="gbtn green small" id="whatsapp-btn" aria-label="واتساب"><svg class="ic"><use href="#i-chat"/></svg></button>
+      </div>
+      <label class="fill-toggle hidden" id="fill-bots-row" aria-label="بوتات"><input type="checkbox" id="fill-bots-lobby"><span class="sw"></span> 🤖</label>
+      <button class="gbtn gold big hidden" id="start-btn"><svg class="ic"><use href="#i-play"/></svg> ابدأ اللعبة</button>
+    </div>
+  </section>
+
+  <!-- اللعب -->
+  <section id="screen-game" class="hidden">
+    <div class="hud-corner start">
+      <button class="hud-btn" id="leave-game-btn" aria-label="خروج"><svg class="ic"><use href="#i-exit"/></svg></button>
+      <button class="hud-btn" id="mute-btn" aria-label="الصوت"></button>
+      <button class="hud-btn" id="rules-btn-game" aria-label="القواعد"><svg class="ic"><use href="#i-rules"/></svg></button>
+    </div>
+    <div class="score-pill" id="score-pill"></div>
+    <div class="room-badge" id="room-label"></div>
+    <div class="game-seats" id="game-seats"></div>
+    <div class="opp-backs" id="opp-backs"></div>
+    <div class="chain-zone" id="chain-zone"><div class="chain" id="chain"></div></div>
+    <div class="boneyard hidden" id="boneyard-pile" role="button" aria-label="كومة السحب">
+      <span class="pile-tile p2"></span><span class="pile-tile p3"></span><span class="pile-tile"></span>
+      <span class="pile-cnt" id="boneyard-cnt">14</span>
+          </div>
+    <div class="side-choice" id="side-choice">
+      <button class="gbtn gold" id="side-left-btn"></button>
+      <button class="gbtn gold" id="side-right-btn"></button>
+    </div>
+    <button class="pass-stamp hidden" id="pass-btn">حجّر</button>
+    <button class="hud-btn chat-fab" id="chat-btn" aria-label="عبارات سريعة"><svg class="ic"><use href="#i-chat"/></svg></button>
+    <div class="chat-tray" id="chat-tray"></div>
+    <div class="hand-rack"><div class="hand" id="hand"></div></div>
+  </section>
+
+  <div class="confetti hidden" id="confetti"></div>
+  <div class="banner-overlay" id="banner-overlay"></div>
+
+  <!-- نهاية الجولة / الماتش فوق الترابيزة -->
+  <div class="modal-back" id="result-modal">
+    <div class="modal">
+      <div class="trophy" id="result-trophy"></div>
+      <div class="stars" id="result-stars"></div>
+      <h2 id="result-title">دومينو!</h2>
+      <div class="big-pts" id="result-points"></div>
+      <div id="result-detail"></div>
+      <button class="gbtn gold" id="next-round-btn" aria-label="التالي"><svg class="ic"><use href="#i-play"/></svg></button>
+      <button class="gbtn gold hidden" id="new-match-btn" aria-label="ماتش جديد">↻</button>
+      <button class="gbtn wood small" id="result-leave-btn" aria-label="خروج"><svg class="ic"><use href="#i-exit"/></svg></button>
+    </div>
+  </div>
+
+  <!-- القواعد -->
+  <div class="modal-back" id="rules-modal">
+    <div class="modal">
+      <h2>قواعد الدومينو المصري</h2>
+      <div class="rules-text">
+        <p>• الطقم <b>28 حجرًا</b> من 0|0 لحد الدُش 6|6، وكل لاعب بياخد <b>7 أحجار</b>.</p>
+        <p>• <b>1 ضد 1:</b> 14 حجرًا في كومة السحب، والهدف <b>101</b>. لو مسدود، <b>اسحب</b> من الكومة لحد ما تلاقي حجر ينفع، ومفيش تحجير إلا لو الكومة فرغت ولسه مسدود.</p>
+        <p>• <b>2 ضد 2 (مجوز):</b> الشريكان قصاد بعض ونتيجتهما واحدة، الـ28 كلها موزعة ومفيش سحب، المسدود <b>يحجّر ويمرّر</b> على طول، والهدف <b>151</b>.</p>
+        <p>• <b>أول جولة:</b> صاحب أتقل دبل يفتح به نفسه (الدُش 6|6 الأول). لو مفيش دبل خالص، صاحب أتقل حجر يفتح به. بعد كده الفائز بالجولة اللي فاتت يفتح بأي حجر.</p>
+        <p>• اللعب على <b>الطرفين المفتوحين</b> بس — اسحب الحجر بإصبعك للطرف المضيء أو المسه واختار. الدبل بيتحط بالعرض ومبيفتحش طرف زيادة.</p>
+        <p>• اللي يفرّغ إيده الأول يقول <b>دومينو</b> وياخد مجموع اللي فاضل في أيدي الخصوم (في المجوز: الخصمين بس).</p>
+        <p>• <b>القفلة:</b> لو محدش عارف يلعب، صاحب أقل مجموع يكسب وياخد مجموع أيدي الخصوم كاملًا. التعادل = مفيش نقاط لحد.</p>
+      </div>
+      <button class="gbtn green" id="rules-close-btn">تمام</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
