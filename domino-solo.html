@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>دومينو مصري — ضد الجهاز</title>
 <style>
-/* دومينو مصري — مشهد لعبة كامل الشاشة: ترابيزة قهوة، شخصيات، HUD عائم. */
+/* دومينو مصري — مشهد لعبة كامل الشاشة بلا إطار: سطح لعب كبير وشرائح مقاعد. */
 :root{
   --felt-hi:#1B8A54; --felt:#116B42; --felt-lo:#073D26;
   --wood-1:#6B4226; --wood-2:#4A2C17; --wood-3:#2E1B0D;
@@ -17,7 +17,7 @@
 html,body{margin:0;padding:0;height:100%}
 body{
   font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
-  background:#160D06;color:var(--cream);direction:rtl;overflow:hidden;
+  background:#0A5E78;color:var(--cream);direction:rtl;overflow:hidden;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input{font-family:inherit}
@@ -26,7 +26,7 @@ svg.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
 
 /* ================= المشهد: الترابيزة تملأ الشاشة ================= */
 .wrap{
-  position:relative;margin:0 auto;max-width:560px;height:100dvh;overflow:hidden;
+  position:relative;margin:0;width:100%;height:100dvh;overflow:hidden;
   background:
     radial-gradient(ellipse 90% 55% at 50% 30%,rgba(255,214,120,.28),transparent 60%),
     radial-gradient(ellipse 120% 90% at 50% 42%,var(--felt-hi) 0%,var(--felt) 48%,var(--felt-lo) 100%);
@@ -40,41 +40,7 @@ svg.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
     radial-gradient(rgba(0,0,0,.20) 1px,transparent 1.4px);
   background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;
 }
-/* إطار خشب حول الشاشة كلها */
-.wrap::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:40;
-  border:13px solid transparent;
-  border-image:repeating-linear-gradient(93deg,var(--wood-1) 0 26px,var(--wood-2) 26px 52px,var(--wood-3) 52px 58px) 13;
-  box-shadow:inset 0 0 0 2px rgba(246,206,91,.5),inset 0 0 46px rgba(0,0,0,.65);
-}
 section{position:absolute;inset:0;z-index:2}
-/* لمبة معلقة */
-.lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;text-align:center}
-.lamp .cord{width:3px;height:34px;margin:0 auto;background:linear-gradient(180deg,#1c1208,#3a2712)}
-.lamp .shade{
-  width:118px;height:44px;margin:0 auto;
-  background:radial-gradient(ellipse at 50% 100%,#FFE9A8 0%,#E9B949 34%,#8A5A12 72%,#5C3A08 100%);
-  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
-  filter:drop-shadow(0 10px 22px rgba(255,205,90,.45));
-}
-.lamp .glow{
-  width:340px;height:190px;margin:-16px auto 0;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(255,220,130,.34),transparent 68%);
-}
-/* غبار في ضوء اللمبة */
-.dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.dust i{position:absolute;border-radius:50%;background:rgba(255,236,180,.75);animation:dustFloat linear infinite}
-@keyframes dustFloat{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.8}88%{opacity:.5}100%{transform:translateY(-190px) translateX(26px);opacity:0}}
-/* شعار مائي محفور في اللبّاد */
-.felt-mark{
-  position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-8deg);z-index:0;
-  font-size:118px;font-weight:900;color:rgba(0,0,0,.13);letter-spacing:-4px;pointer-events:none;
-  text-shadow:0 2px 0 rgba(255,255,255,.07);white-space:nowrap;
-}
-/* كوباية شاي في الركن */
-.tea{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
-.tea .steam{animation:steamUp 2.6s ease-in-out infinite;transform-origin:bottom center}
-@keyframes steamUp{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.75;transform:translateY(-4px)}}
 
 /* ================= أزرار لعبة مكتنزة ================= */
 .gbtn{
@@ -109,22 +75,6 @@ section{position:absolute;inset:0;z-index:2}
 .hud-corner.start{inset-inline-start:24px;flex-direction:column}
 .hud-corner.end{inset-inline-end:24px}
 
-/* ================= شخصيات ================= */
-.char{position:relative;display:flex;flex-direction:column;align-items:center;z-index:6}
-.char .body{position:relative;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
-.char .ring{
-  position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
-  width:86%;height:22px;border-radius:50%;border:4px solid transparent;pointer-events:none;
-}
-.char.turn .ring{border-color:rgba(246,206,91,.95);animation:ringPulse 1s ease-in-out infinite}
-@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(246,206,91,.55);transform:translateX(-50%) scale(1)}50%{box-shadow:0 0 0 9px rgba(246,206,91,0);transform:translateX(-50%) scale(1.07)}}
-.char.turn .body{animation:charBounce .62s ease-in-out infinite}
-@keyframes charBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.char .idle{animation:charIdle 3.4s ease-in-out infinite}
-@keyframes charIdle{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-2.5px) rotate(.6deg)}}
-.char.ghost{opacity:.55;filter:grayscale(.9)}
-.char.ghost .body{animation:ghostPulse 1.6s ease-in-out infinite}
-@keyframes ghostPulse{0%,100%{opacity:.55}50%{opacity:.9}}
 .nameplate{
   margin-top:-7px;position:relative;z-index:2;white-space:nowrap;
   background:linear-gradient(180deg,#8A5A33,#5C3A1E);
@@ -155,10 +105,6 @@ section{position:absolute;inset:0;z-index:2}
   border:8px solid transparent;border-top-color:#3B2A1A;border-bottom:none;
 }
 .bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
-.char.side-l .bubble{left:auto;right:-14px;transform:scale(.6)}
-.char.side-l .bubble.show{transform:scale(1)}
-.char.side-r .bubble{left:-14px;transform:scale(.6)}
-.char.side-r .bubble.show{transform:scale(1)}
 .float-react{
   position:absolute;bottom:70%;left:50%;font-size:30px;z-index:21;pointer-events:none;
   animation:reactFloat 1.7s ease-out forwards;
@@ -182,8 +128,6 @@ section{position:absolute;inset:0;z-index:2}
 }
 .title-tiles{position:absolute;inset:0;pointer-events:none;z-index:2}
 .title-tiles .tile{position:absolute}
-.home-chars{display:flex;justify-content:center;gap:6px;margin-top:16px;z-index:3}
-.home-chars .char:nth-child(2){transform:translateY(-9px) scale(1.09)}
 .menu-btns{width:100%;max-width:330px;display:flex;flex-direction:column;gap:13px;margin-top:22px;z-index:3}
 .menu-btns .gbtn{font-size:23px;padding:19px 16px;border-radius:23px}
 .menu-btns .gbtn .tag{font-size:13px;font-weight:900;opacity:.92;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 10px}
@@ -657,14 +601,6 @@ section{position:absolute;inset:0;z-index:2}
   background-size:auto,auto,auto,7px 7px,11px 11px;
   background-position:0 0,0 0,0 0,0 0,3px 5px;
 }
-/* حواف خشب فاتح بعروق، كصينية حقيقية */
-.wrap::after{
-  border:16px solid transparent;
-  border-image:repeating-linear-gradient(92deg,#E3C08A 0 34px,#C79E63 34px 68px,#A87F47 68px 74px,#D9B380 74px 108px) 16;
-  box-shadow:inset 0 0 0 2px rgba(90,60,25,.55),inset 0 14px 26px rgba(3,40,56,.5),inset 0 -14px 26px rgba(3,40,56,.5),inset 14px 0 26px rgba(3,40,56,.42),inset -14px 0 26px rgba(3,40,56,.42);
-}
-.felt-mark{color:rgba(3,50,66,.16);top:52%}
-.lamp .shade{filter:drop-shadow(0 10px 22px rgba(255,205,90,.5))}
 
 /* حامل يد خشب فاتح */
 .hand-rack{
@@ -689,7 +625,6 @@ section{position:absolute;inset:0;z-index:2}
 .lobby-seat .pos-tag{display:none}
 .seat-pos-top{top:206px}
 .seat-pos-bottom{bottom:272px}
-.home-chars{margin-top:10px}
 #screen-home{padding-top:104px}
 .menu-btns{margin-top:26px;gap:15px}
 .menu-btns .gbtn{font-size:26px;padding:20px 16px}
@@ -781,6 +716,97 @@ section{position:absolute;inset:0;z-index:2}
 .modal .gbtn{font-size:26px;padding:15px}
 .opp-card .lvl{font-size:17px;letter-spacing:3px}
 
+/* ================= بلا بوردر: سطح لعب أكبر وشرائح مقاعد ================= */
+.wrap{box-shadow:inset 0 0 90px rgba(3,40,56,.5)}
+.hud-corner{top:12px}
+.hud-corner.start{inset-inline-start:12px}
+.hud-corner.end{inset-inline-end:12px}
+.hud-btn{width:40px;height:40px}
+
+/* شريحة مقعد صغيرة بدل الشخصية */
+.seat-chip{position:relative;display:flex;flex-direction:column;align-items:center;z-index:6}
+.seat-chip .nameplate{margin-top:0;font-size:13px;padding:4px 11px 5px;border-radius:999px}
+.seat-chip.turn .nameplate{
+  border-color:var(--gold-2);
+  box-shadow:0 0 0 2.5px var(--gold-2),0 0 22px rgba(246,206,91,.85),0 6px 14px rgba(0,0,0,.45);
+  animation:chipPulse 1s ease-in-out infinite;
+}
+@keyframes chipPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.seat-chip.ghost .nameplate{
+  background:rgba(0,0,0,.28);border:2px dashed rgba(255,246,222,.55);color:rgba(255,246,222,.8);
+  box-shadow:none;animation:ghostChipPulse 1.6s ease-in-out infinite;
+}
+@keyframes ghostChipPulse{0%,100%{opacity:.55}50%{opacity:.95}}
+.bubble{bottom:calc(100% + 8px);font-size:19px;padding:6px 12px}
+.float-react{bottom:110%}
+
+/* الرئيسية بلا شخصيات */
+#screen-home{padding:64px 22px 22px;justify-content:center}
+.game-title h1{font-size:clamp(46px,11vw,72px)}
+.menu-btns{max-width:min(400px,88vw);margin-top:30px}
+.home-bottom{max-width:min(560px,100%);margin-inline:auto}
+
+/* اللوبي: شرائح حول المنتصف */
+.hang-sign{top:34px}
+.seat-pos-top{top:172px}
+.seat-pos-left{left:14px;top:42%}
+.seat-pos-right{right:14px;top:42%}
+.seat-pos-bottom{bottom:292px}
+.lobby-bottom{padding:0 22px 24px}
+
+/* اللعب: نتيجة صغيرة فوق، شرائح في صف علوي، والسلسلة تملأ الباقي */
+.score-pill{top:10px;padding:5px 16px}
+.score-pill .pts{font-size:21px}
+.room-badge{top:14px;inset-inline-end:12px}
+.game-seat.pos-top{top:62px}
+.game-seat.pos-left{left:8px;top:108px}
+.game-seat.pos-right{right:62px;top:108px}
+.game-seat.pos-me{bottom:140px;inset-inline-end:12px}
+.opp-backs{display:none}
+.chain-zone{top:150px;bottom:136px;left:0;right:0;padding:0}
+#screen-game.mode-2v2 .chain-zone{top:150px;padding:0}
+.hand-rack{height:130px}
+.hand{padding:20px 10px 2px}
+.hand .tile{--u:47px}
+.boneyard{top:auto;bottom:142px;inset-inline-end:14px;width:50px;height:70px}
+.chat-fab{bottom:142px;inset-inline-start:14px}
+.chat-tray{bottom:192px;inset-inline-start:12px}
+.pass-stamp{bottom:196px}
+.side-choice{bottom:186px}
+.opp-card{padding:20px 6px 16px;gap:6px}
+.opp-card .lvl.big{font-size:26px;letter-spacing:2px}
+.opp-card .nm{font-size:15px}
+
+/* لاندسكيب / شاشة قصيرة: كل حاجة أصغر والسطح يملأ الشاشة */
+@media (max-height:520px){
+  .hud-btn{width:34px;height:34px}
+  .hud-corner{gap:6px}
+  .score-pill{top:6px;padding:3px 13px}
+  .score-pill .pts{font-size:17px}
+  .room-badge{top:8px}
+  .game-seat.pos-top{top:50px}.game-seat.pos-left,.game-seat.pos-right{top:88px}
+  .game-seat.pos-me{bottom:116px}
+  .chain-zone{top:124px;bottom:112px}
+  #screen-game.mode-2v2 .chain-zone{top:124px}
+  .hand-rack{height:106px}
+  .hand{padding:15px 8px 2px}
+  .hand .tile{--u:39px}
+  .boneyard{bottom:116px}
+  .chat-fab{bottom:116px}
+  .chat-tray{bottom:158px}
+  .pass-stamp{bottom:150px;width:96px;height:96px;font-size:27px}
+  .side-choice{bottom:150px}
+  #screen-home{padding:16px 22px}
+  .game-title h1{font-size:42px}
+  .menu-btns{flex-direction:row;max-width:min(680px,94vw);margin-top:16px}
+  .menu-btns .gbtn{font-size:20px;padding:15px 10px}
+  .hang-sign{top:12px}
+  .room-code-big{font-size:36px}
+  .seat-pos-top{top:118px}
+  .seat-pos-bottom{bottom:170px}
+  .lobby-bottom{padding-bottom:14px}
+}
+
 </style>
 </head>
 <body>
@@ -797,9 +823,6 @@ section{position:absolute;inset:0;z-index:2}
 </svg>
 <div id="toast"></div>
 <div class="wrap" id="scene">
-  <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="glow"></div></div>
-  <div class="dust" id="dust"></div>
-  <div class="felt-mark">دومينو</div>
 
   <section id="screen-game">
     <div class="hud-corner start">
@@ -1237,62 +1260,10 @@ function toast(msg, ms = 2200) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("show"), ms);
 }
-var CHAR_LOOKS = [
-  { skin: "#C68642", hair: "#241611", shirt: "#15924E", shirtDark: "#0E6B38", acc: "cap", cap: "#0B3D2C" },
-  { skin: "#A9713F", hair: "#3A2410", shirt: "#D9940D", shirtDark: "#A96E12", acc: "tarboush", cap: "" },
-  { skin: "#D9A066", hair: "#E8E2D4", shirt: "#1D7FB8", shirtDark: "#14658F", acc: "beard", cap: "" },
-  { skin: "#8D5524", hair: "#170D06", shirt: "#7D3C98", shirtDark: "#5B2C6F", acc: "curly", cap: "" }
-];
-function charSVG(seatIdx, size = 92) {
-  const L = CHAR_LOOKS[seatIdx % 4];
-  let top = "";
-  if (L.acc === "tarboush")
-    top = `
-    <path d="M33 30 L37 6 Q50 1 63 6 L67 30 Q50 36 33 30Z" fill="#B03A2E"/>
-    <ellipse cx="50" cy="30" rx="17" ry="4.5" fill="#922B21"/>
-    <path d="M63 7 q9 3 7 15" stroke="#2E1B0D" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <circle cx="70" cy="24" r="3.4" fill="#2E1B0D"/>`;
-  else if (L.acc === "beard")
-    top = `
-    <path d="M31 31 Q32 12 50 11 Q68 12 69 31 Q50 24 31 31Z" fill="#F4EFE2"/>
-    <path d="M31 31 Q50 24 69 31 L69 35 Q50 28 31 35Z" fill="#D9D2BE"/>`;
-  else if (L.acc === "curly")
-    top = `
-    <g fill="${L.hair}"><circle cx="35" cy="24" r="8"/><circle cx="45" cy="17" r="9"/><circle cx="56" cy="17" r="9"/><circle cx="65" cy="24" r="8"/><circle cx="40" cy="26" r="7"/><circle cx="60" cy="26" r="7"/></g>`;
-  else
-    top = `
-    <path d="M30 32 Q31 12 50 11 Q69 12 70 32 L30 32Z" fill="${L.cap}"/>
-    <path d="M24 34 Q50 26 76 34 Q74 40 50 38 Q26 40 24 34Z" fill="${L.cap}"/>
-    <circle cx="50" cy="12" r="3.6" fill="#F6CE5B"/>`;
-  const facial = L.acc === "beard" ? `
-    <path d="M35 52 Q36 74 50 76 Q64 74 65 52 Q58 62 50 62 Q42 62 35 52Z" fill="#E8E2D4"/>
-    <path d="M43 59 Q50 63 57 59" stroke="#B9B09A" stroke-width="3" fill="none" stroke-linecap="round"/>` : L.acc === "tarboush" || L.acc === "curly" ? `
-    <path d="M38 57 Q50 51 62 57 Q58 64 50 63 Q42 64 38 57Z" fill="${L.hair}"/>
-    <path d="M44 66 Q50 69 56 66" stroke="#7A3B1E" stroke-width="2.6" fill="none" stroke-linecap="round"/>` : `<path d="M42 60 Q50 67 58 60" stroke="#7A3B1E" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  return `<svg width="${size}" height="${Math.round(size * 1.04)}" viewBox="0 0 100 104" aria-hidden="true">
-    <path d="M14 104 Q16 78 38 72 L62 72 Q84 78 86 104Z" fill="${L.shirt}"/>
-    <path d="M14 104 Q16 78 38 72 L62 72 Q84 78 86 104 L78 104 Q76 84 60 79 L40 79 Q24 84 22 104Z" fill="${L.shirtDark}" opacity=".55"/>
-    <path d="M40 72 L50 84 L60 72 L55 70 L50 76 L45 70Z" fill="#FFF6DE"/>
-    <rect x="43" y="62" width="14" height="13" rx="5" fill="${L.skin}"/>
-    <circle cx="29" cy="46" r="6" fill="${L.skin}"/><circle cx="71" cy="46" r="6" fill="${L.skin}"/>
-    <ellipse cx="50" cy="45" rx="21" ry="23" fill="${L.skin}"/>
-    <ellipse cx="42" cy="56" rx="5" ry="3.4" fill="#E88B6A" opacity=".45"/>
-    <ellipse cx="58" cy="56" rx="5" ry="3.4" fill="#E88B6A" opacity=".45"/>
-    ${facial}
-    <circle cx="42" cy="45" r="3.1" fill="#241611"/><circle cx="58" cy="45" r="3.1" fill="#241611"/>
-    <circle cx="43.2" cy="43.8" r="1.1" fill="#fff"/><circle cx="59.2" cy="43.8" r="1.1" fill="#fff"/>
-    <path d="M36 38.5 Q42 35.5 47 38M53 38 Q58 35.5 64 38.5" stroke="${L.acc === "beard" ? "#CFC7B0" : L.hair}" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M50 47 Q52.5 52 49.5 54.5" stroke="#9A5A30" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    ${top}
-  </svg>`;
-}
-function charEl(seatIdx, name, opts = {}) {
+function seatChipEl(seatIdx, name, opts = {}) {
   const c = document.createElement("div");
-  c.className = "char" + (opts.turn ? " turn" : "");
-  c.dataset.charSeat = String(seatIdx);
-  const body = document.createElement("div");
-  body.className = "body" + (opts.turn ? "" : " idle");
-  body.innerHTML = charSVG(seatIdx, opts.size || 92) + `<span class="ring"></span>`;
+  c.className = "seat-chip" + (opts.turn ? " turn" : "");
+  c.dataset.seat = String(seatIdx);
   const bubble = document.createElement("div");
   bubble.className = "bubble";
   const plate = document.createElement("div");
@@ -1307,12 +1278,12 @@ function charEl(seatIdx, name, opts = {}) {
     cnt.textContent = String(opts.count);
     plate.appendChild(cnt);
   }
-  c.append(bubble, body, plate);
+  c.append(bubble, plate);
   return c;
 }
 var bubbleTimers = {};
 function sayBubble(seatIdx, text, ms = 2700) {
-  document.querySelectorAll(`.char[data-char-seat="${seatIdx}"] .bubble`).forEach((b) => {
+  document.querySelectorAll(`.seat-chip[data-seat="${seatIdx}"] .bubble`).forEach((b) => {
     b.textContent = text;
     b.classList.add("show");
     clearTimeout(bubbleTimers[seatIdx]);
@@ -1412,7 +1383,7 @@ function confettiBurst() {
 function dealAnimation() {
   const scene = $("scene").getBoundingClientRect();
   const cx = scene.left + scene.width / 2, cy = scene.top + scene.height * 0.46;
-  document.querySelectorAll("#game-seats .char, #hand .tile").forEach((target, i) => {
+  document.querySelectorAll("#game-seats .seat-chip, #hand .tile").forEach((target, i) => {
     if (i > 10)
       return;
     const tr = target.getBoundingClientRect();
@@ -1448,26 +1419,11 @@ function render() {
   seats.innerHTML = "";
   const topWrap = document.createElement("div");
   topWrap.className = "game-seat pos-top";
-  topWrap.appendChild(charEl(opp().seat, opp().name, {
-    size: 78,
+  topWrap.appendChild(seatChipEl(opp().seat, opp().name, {
     count: s.hands[1].length,
     turn: started && s.phase === "playing" && s.turn === 1
   }));
-  const meWrap = document.createElement("div");
-  meWrap.className = "game-seat pos-me";
-  meWrap.appendChild(charEl(0, "انت", {
-    size: 48,
-    count: s.hands[0].length,
-    turn: started && s.phase === "playing" && s.turn === 0
-  }));
-  seats.append(topWrap, meWrap);
-  const backs = $("opp-backs");
-  backs.innerHTML = "";
-  for (let i = 0;i < Math.min(s.hands[1].length, 12); i++) {
-    const b = document.createElement("span");
-    b.className = "tile-back";
-    backs.appendChild(b);
-  }
+  seats.append(topWrap);
   renderChain();
   renderHand();
   const myTurn = started && s.phase === "playing" && s.turn === 0 && !botBusy;
@@ -1531,41 +1487,54 @@ function pathPoint(segs, s) {
 var pathLength = (segs) => segs.reduce((a, s) => a + s.len, 0);
 function chainPathLayout(zoneW, zoneH, extents, insetXBase) {
   const gap = 2;
-  for (let u = 34;u >= 16; u -= 1) {
-    const ix = Math.max(insetXBase, u + 9);
-    const iy = Math.max(30, u + 9);
-    const hw = zoneW / 2 - ix, hh = zoneH / 2 - iy;
-    if (hw < 60 || hh < 80)
-      continue;
-    const r = Math.min(64, hw * 0.55, hh * 0.4);
-    const segs = loopSegments(zoneW / 2, zoneH / 2, hw, hh, r);
-    const P = pathLength(segs);
-    const L = extents.reduce((a, e) => a + e * u, 0) + gap * (extents.length - 1);
-    if (L <= P - 14 || u === 16) {
-      let allSegs = segs;
-      const sMid = P / 2 * Math.min(1, L / (P * 0.85));
-      let s0 = sMid - L / 2;
-      if (L > P - 14) {
-        const dIn = 2 * u + 16;
-        const inner = loopSegments(zoneW / 2, zoneH / 2, hw - dIn, hh - dIn, Math.max(26, r - dIn * 0.6));
-        const joinLen = dIn;
-        const join = [{
-          len: joinLen,
-          at: (d) => ({ x: zoneW / 2, y: zoneH / 2 + hh - d, angle: 180 })
-        }];
-        allSegs = [...segs, ...join, ...inner];
-        s0 = 0;
-      }
+  const totalExt = extents.reduce((a, e) => a + e, 0);
+  for (let u = 42;u >= 15; u -= 1) {
+    const L = totalExt * u + gap * (extents.length - 1);
+    if (L <= zoneW - 28 && u * 2 <= zoneH - 24) {
       const pts = [];
-      let s = s0;
+      let x = zoneW / 2 - L / 2;
       extents.forEach((e) => {
-        pts.push(pathPoint(allSegs, s + e * u / 2));
+        pts.push({ x: x + e * u / 2, y: zoneH / 2, angle: 0 });
+        x += e * u + gap;
+      });
+      return { u, pts };
+    }
+    const ix = Math.max(insetXBase, u + 7);
+    const iy = Math.max(30, u + 7);
+    const hwMax = zoneW / 2 - ix, hhMax = zoneH / 2 - iy;
+    if (hwMax < 56 || hhMax < 44)
+      continue;
+    const rMax = Math.min(64, hwMax * 0.55, hhMax * 0.42);
+    const Pmax = pathLength(loopSegments(zoneW / 2, zoneH / 2, hwMax, hhMax, rMax));
+    if (L > Pmax - 16 && u > 15)
+      continue;
+    if (L <= Pmax - 16) {
+      const f = Math.min(1, (L + 34) / Pmax);
+      const hw = Math.max(64, hwMax * f), hh = Math.max(52, hhMax * f);
+      const r = Math.min(64, hw * 0.55, hh * 0.42);
+      const segs = loopSegments(zoneW / 2, zoneH / 2, hw, hh, r);
+      const pts = [];
+      let s = -L / 2;
+      extents.forEach((e) => {
+        pts.push(pathPoint(segs, s + e * u / 2));
         s += e * u + gap;
       });
       return { u, pts };
     }
+    const segs = loopSegments(zoneW / 2, zoneH / 2, hwMax, hhMax, rMax);
+    const dIn = 2 * u + 16;
+    const inner = loopSegments(zoneW / 2, zoneH / 2, hwMax - dIn, hhMax - dIn, Math.max(24, rMax - dIn * 0.6));
+    const join = [{ len: dIn, at: (d) => ({ x: zoneW / 2, y: zoneH / 2 + hhMax - d, angle: -90 }) }];
+    const allSegs = [...segs, ...join, ...inner];
+    const pts = [];
+    let s = 0;
+    extents.forEach((e) => {
+      pts.push(pathPoint(allSegs, s + e * u / 2));
+      s += e * u + gap;
+    });
+    return { u, pts };
   }
-  return { u: 16, pts: extents.map(() => ({ x: zoneW / 2, y: zoneH / 2, angle: 0 })) };
+  return { u: 15, pts: extents.map(() => ({ x: zoneW / 2, y: zoneH / 2, angle: 0 })) };
 }
 function tileSeed(str) {
   let h = 0;
@@ -1595,7 +1564,7 @@ function renderChain() {
   prevChainKeys = keys;
   chainEl.innerHTML = "";
   if (!s.chain.length) {
-    const ghost = tileEl(6, 6, 34, true);
+    const ghost = tileEl(6, 6, 40, true);
     ghost.classList.add("chain-ghost");
     chainEl.appendChild(ghost);
     pendingSourceRect = null;
@@ -1603,7 +1572,7 @@ function renderChain() {
   }
   const zone = $("chain-zone");
   const extents = s.chain.map((c) => c.left === c.right ? 1 : 2);
-  const { u, pts } = chainPathLayout(zone.clientWidth, zone.clientHeight, extents, 84);
+  const { u, pts } = chainPathLayout(zone.clientWidth, zone.clientHeight, extents, 6);
   const tileEls = [];
   s.chain.forEach((c, idx) => {
     const el = tileEl(c.left, c.right, u, true);
@@ -1852,7 +1821,7 @@ function maybeBot() {
     }
     const move = chooseAiMove(state, 1, level);
     if (move) {
-      const ch = document.querySelector(`#game-seats .char[data-char-seat="${opp().seat}"]`);
+      const ch = document.querySelector(`#game-seats .seat-chip[data-seat="${opp().seat}"]`);
       if (ch)
         pendingSourceRect = ch.getBoundingClientRect();
       const r = applyMove(state, 1, move.tileId, move.side);
@@ -1962,7 +1931,7 @@ Object.keys(OPPONENTS).forEach((lv) => {
   const b = document.createElement("button");
   b.className = "opp-card" + (lv === level ? " on" : "");
   b.dataset.level = lv;
-  b.innerHTML = `${charSVG(o.seat, 78)}<span class="nm">${o.name}</span><span class="lvl">${o.lvl}</span>`;
+  b.innerHTML = `<span class="lvl big">${o.lvl}</span><span class="nm">${o.name}</span>`;
   b.onclick = () => {
     level = lv;
     started = true;
@@ -1974,28 +1943,6 @@ Object.keys(OPPONENTS).forEach((lv) => {
   };
   picker.appendChild(b);
 });
-(function decorate() {
-  const dust = $("dust");
-  for (let i = 0;i < 26; i++) {
-    const p = document.createElement("i");
-    const s = 2 + Math.random() * 3.5;
-    p.style.cssText = `left:${18 + Math.random() * 64}%;top:${16 + Math.random() * 52}%;width:${s}px;height:${s}px;animation-duration:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 9}s`;
-    dust.appendChild(p);
-  }
-  const tea = document.createElement("div");
-  tea.className = "tea";
-  tea.style.cssText = "top:128px;inset-inline-end:22px;transform:scale(.82)";
-  tea.innerHTML = `<svg width="52" height="62" viewBox="0 0 52 62" aria-hidden="true">
-    <g class="steam" stroke="rgba(255,246,222,.85)" stroke-width="2.6" fill="none" stroke-linecap="round">
-      <path d="M20 16 q-4-6 0-12"/><path d="M30 16 q4-6 0-12"/>
-    </g>
-    <path d="M12 22h28l-3.4 26a6 6 0 0 1-6 5.4h-9.2a6 6 0 0 1-6-5.4z" fill="rgba(255,246,222,.28)" stroke="rgba(255,246,222,.75)" stroke-width="2"/>
-    <path d="M13.6 30h24.8l-2.2 17a5 5 0 0 1-5 4.4h-10.4a5 5 0 0 1-5-4.4z" fill="#8A3B12"/>
-    <ellipse cx="26" cy="30" rx="12.4" ry="2.6" fill="#B85C1E"/>
-    <ellipse cx="26" cy="57" rx="17" ry="3.6" fill="rgba(0,0,0,.35)"/>
-  </svg>`;
-  $("scene").appendChild(tea);
-})();
 var resizeTimer = null;
 window.addEventListener("resize", () => {
   clearTimeout(resizeTimer);
