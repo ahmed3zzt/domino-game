@@ -1,4 +1,4 @@
-/* دومينو مصري — مشهد لعبة كامل الشاشة: ترابيزة قهوة، شخصيات، HUD عائم. */
+/* دومينو مصري — مشهد لعبة كامل الشاشة بلا إطار: سطح لعب كبير وشرائح مقاعد. */
 :root{
   --felt-hi:#1B8A54; --felt:#116B42; --felt-lo:#073D26;
   --wood-1:#6B4226; --wood-2:#4A2C17; --wood-3:#2E1B0D;
@@ -10,7 +10,7 @@
 html,body{margin:0;padding:0;height:100%}
 body{
   font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
-  background:#160D06;color:var(--cream);direction:rtl;overflow:hidden;
+  background:#0A5E78;color:var(--cream);direction:rtl;overflow:hidden;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input{font-family:inherit}
@@ -19,7 +19,7 @@ svg.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
 
 /* ================= المشهد: الترابيزة تملأ الشاشة ================= */
 .wrap{
-  position:relative;margin:0 auto;max-width:560px;height:100dvh;overflow:hidden;
+  position:relative;margin:0;width:100%;height:100dvh;overflow:hidden;
   background:
     radial-gradient(ellipse 90% 55% at 50% 30%,rgba(255,214,120,.28),transparent 60%),
     radial-gradient(ellipse 120% 90% at 50% 42%,var(--felt-hi) 0%,var(--felt) 48%,var(--felt-lo) 100%);
@@ -33,41 +33,7 @@ svg.ic{width:20px;height:20px;flex:none;vertical-align:-4px}
     radial-gradient(rgba(0,0,0,.20) 1px,transparent 1.4px);
   background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;
 }
-/* إطار خشب حول الشاشة كلها */
-.wrap::after{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:40;
-  border:13px solid transparent;
-  border-image:repeating-linear-gradient(93deg,var(--wood-1) 0 26px,var(--wood-2) 26px 52px,var(--wood-3) 52px 58px) 13;
-  box-shadow:inset 0 0 0 2px rgba(246,206,91,.5),inset 0 0 46px rgba(0,0,0,.65);
-}
 section{position:absolute;inset:0;z-index:2}
-/* لمبة معلقة */
-.lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;text-align:center}
-.lamp .cord{width:3px;height:34px;margin:0 auto;background:linear-gradient(180deg,#1c1208,#3a2712)}
-.lamp .shade{
-  width:118px;height:44px;margin:0 auto;
-  background:radial-gradient(ellipse at 50% 100%,#FFE9A8 0%,#E9B949 34%,#8A5A12 72%,#5C3A08 100%);
-  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
-  filter:drop-shadow(0 10px 22px rgba(255,205,90,.45));
-}
-.lamp .glow{
-  width:340px;height:190px;margin:-16px auto 0;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(255,220,130,.34),transparent 68%);
-}
-/* غبار في ضوء اللمبة */
-.dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.dust i{position:absolute;border-radius:50%;background:rgba(255,236,180,.75);animation:dustFloat linear infinite}
-@keyframes dustFloat{0%{transform:translateY(0) translateX(0);opacity:0}12%{opacity:.8}88%{opacity:.5}100%{transform:translateY(-190px) translateX(26px);opacity:0}}
-/* شعار مائي محفور في اللبّاد */
-.felt-mark{
-  position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) rotate(-8deg);z-index:0;
-  font-size:118px;font-weight:900;color:rgba(0,0,0,.13);letter-spacing:-4px;pointer-events:none;
-  text-shadow:0 2px 0 rgba(255,255,255,.07);white-space:nowrap;
-}
-/* كوباية شاي في الركن */
-.tea{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
-.tea .steam{animation:steamUp 2.6s ease-in-out infinite;transform-origin:bottom center}
-@keyframes steamUp{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:.75;transform:translateY(-4px)}}
 
 /* ================= أزرار لعبة مكتنزة ================= */
 .gbtn{
@@ -102,22 +68,6 @@ section{position:absolute;inset:0;z-index:2}
 .hud-corner.start{inset-inline-start:24px;flex-direction:column}
 .hud-corner.end{inset-inline-end:24px}
 
-/* ================= شخصيات ================= */
-.char{position:relative;display:flex;flex-direction:column;align-items:center;z-index:6}
-.char .body{position:relative;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5))}
-.char .ring{
-  position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
-  width:86%;height:22px;border-radius:50%;border:4px solid transparent;pointer-events:none;
-}
-.char.turn .ring{border-color:rgba(246,206,91,.95);animation:ringPulse 1s ease-in-out infinite}
-@keyframes ringPulse{0%,100%{box-shadow:0 0 0 0 rgba(246,206,91,.55);transform:translateX(-50%) scale(1)}50%{box-shadow:0 0 0 9px rgba(246,206,91,0);transform:translateX(-50%) scale(1.07)}}
-.char.turn .body{animation:charBounce .62s ease-in-out infinite}
-@keyframes charBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.char .idle{animation:charIdle 3.4s ease-in-out infinite}
-@keyframes charIdle{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-2.5px) rotate(.6deg)}}
-.char.ghost{opacity:.55;filter:grayscale(.9)}
-.char.ghost .body{animation:ghostPulse 1.6s ease-in-out infinite}
-@keyframes ghostPulse{0%,100%{opacity:.55}50%{opacity:.9}}
 .nameplate{
   margin-top:-7px;position:relative;z-index:2;white-space:nowrap;
   background:linear-gradient(180deg,#8A5A33,#5C3A1E);
@@ -148,10 +98,6 @@ section{position:absolute;inset:0;z-index:2}
   border:8px solid transparent;border-top-color:#3B2A1A;border-bottom:none;
 }
 .bubble.show{opacity:1;transform:translateX(-50%) scale(1)}
-.char.side-l .bubble{left:auto;right:-14px;transform:scale(.6)}
-.char.side-l .bubble.show{transform:scale(1)}
-.char.side-r .bubble{left:-14px;transform:scale(.6)}
-.char.side-r .bubble.show{transform:scale(1)}
 .float-react{
   position:absolute;bottom:70%;left:50%;font-size:30px;z-index:21;pointer-events:none;
   animation:reactFloat 1.7s ease-out forwards;
@@ -175,8 +121,6 @@ section{position:absolute;inset:0;z-index:2}
 }
 .title-tiles{position:absolute;inset:0;pointer-events:none;z-index:2}
 .title-tiles .tile{position:absolute}
-.home-chars{display:flex;justify-content:center;gap:6px;margin-top:16px;z-index:3}
-.home-chars .char:nth-child(2){transform:translateY(-9px) scale(1.09)}
 .menu-btns{width:100%;max-width:330px;display:flex;flex-direction:column;gap:13px;margin-top:22px;z-index:3}
 .menu-btns .gbtn{font-size:23px;padding:19px 16px;border-radius:23px}
 .menu-btns .gbtn .tag{font-size:13px;font-weight:900;opacity:.92;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 10px}
@@ -650,14 +594,6 @@ section{position:absolute;inset:0;z-index:2}
   background-size:auto,auto,auto,7px 7px,11px 11px;
   background-position:0 0,0 0,0 0,0 0,3px 5px;
 }
-/* حواف خشب فاتح بعروق، كصينية حقيقية */
-.wrap::after{
-  border:16px solid transparent;
-  border-image:repeating-linear-gradient(92deg,#E3C08A 0 34px,#C79E63 34px 68px,#A87F47 68px 74px,#D9B380 74px 108px) 16;
-  box-shadow:inset 0 0 0 2px rgba(90,60,25,.55),inset 0 14px 26px rgba(3,40,56,.5),inset 0 -14px 26px rgba(3,40,56,.5),inset 14px 0 26px rgba(3,40,56,.42),inset -14px 0 26px rgba(3,40,56,.42);
-}
-.felt-mark{color:rgba(3,50,66,.16);top:52%}
-.lamp .shade{filter:drop-shadow(0 10px 22px rgba(255,205,90,.5))}
 
 /* حامل يد خشب فاتح */
 .hand-rack{
@@ -682,7 +618,6 @@ section{position:absolute;inset:0;z-index:2}
 .lobby-seat .pos-tag{display:none}
 .seat-pos-top{top:206px}
 .seat-pos-bottom{bottom:272px}
-.home-chars{margin-top:10px}
 #screen-home{padding-top:104px}
 .menu-btns{margin-top:26px;gap:15px}
 .menu-btns .gbtn{font-size:26px;padding:20px 16px}
@@ -773,3 +708,94 @@ section{position:absolute;inset:0;z-index:2}
 .modal .score-line{font-size:30px}
 .modal .gbtn{font-size:26px;padding:15px}
 .opp-card .lvl{font-size:17px;letter-spacing:3px}
+
+/* ================= بلا بوردر: سطح لعب أكبر وشرائح مقاعد ================= */
+.wrap{box-shadow:inset 0 0 90px rgba(3,40,56,.5)}
+.hud-corner{top:12px}
+.hud-corner.start{inset-inline-start:12px}
+.hud-corner.end{inset-inline-end:12px}
+.hud-btn{width:40px;height:40px}
+
+/* شريحة مقعد صغيرة بدل الشخصية */
+.seat-chip{position:relative;display:flex;flex-direction:column;align-items:center;z-index:6}
+.seat-chip .nameplate{margin-top:0;font-size:13px;padding:4px 11px 5px;border-radius:999px}
+.seat-chip.turn .nameplate{
+  border-color:var(--gold-2);
+  box-shadow:0 0 0 2.5px var(--gold-2),0 0 22px rgba(246,206,91,.85),0 6px 14px rgba(0,0,0,.45);
+  animation:chipPulse 1s ease-in-out infinite;
+}
+@keyframes chipPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.seat-chip.ghost .nameplate{
+  background:rgba(0,0,0,.28);border:2px dashed rgba(255,246,222,.55);color:rgba(255,246,222,.8);
+  box-shadow:none;animation:ghostChipPulse 1.6s ease-in-out infinite;
+}
+@keyframes ghostChipPulse{0%,100%{opacity:.55}50%{opacity:.95}}
+.bubble{bottom:calc(100% + 8px);font-size:19px;padding:6px 12px}
+.float-react{bottom:110%}
+
+/* الرئيسية بلا شخصيات */
+#screen-home{padding:64px 22px 22px;justify-content:center}
+.game-title h1{font-size:clamp(46px,11vw,72px)}
+.menu-btns{max-width:min(400px,88vw);margin-top:30px}
+.home-bottom{max-width:min(560px,100%);margin-inline:auto}
+
+/* اللوبي: شرائح حول المنتصف */
+.hang-sign{top:34px}
+.seat-pos-top{top:172px}
+.seat-pos-left{left:14px;top:42%}
+.seat-pos-right{right:14px;top:42%}
+.seat-pos-bottom{bottom:292px}
+.lobby-bottom{padding:0 22px 24px}
+
+/* اللعب: نتيجة صغيرة فوق، شرائح في صف علوي، والسلسلة تملأ الباقي */
+.score-pill{top:10px;padding:5px 16px}
+.score-pill .pts{font-size:21px}
+.room-badge{top:14px;inset-inline-end:12px}
+.game-seat.pos-top{top:62px}
+.game-seat.pos-left{left:8px;top:108px}
+.game-seat.pos-right{right:62px;top:108px}
+.game-seat.pos-me{bottom:140px;inset-inline-end:12px}
+.opp-backs{display:none}
+.chain-zone{top:150px;bottom:136px;left:0;right:0;padding:0}
+#screen-game.mode-2v2 .chain-zone{top:150px;padding:0}
+.hand-rack{height:130px}
+.hand{padding:20px 10px 2px}
+.hand .tile{--u:47px}
+.boneyard{top:auto;bottom:142px;inset-inline-end:14px;width:50px;height:70px}
+.chat-fab{bottom:142px;inset-inline-start:14px}
+.chat-tray{bottom:192px;inset-inline-start:12px}
+.pass-stamp{bottom:196px}
+.side-choice{bottom:186px}
+.opp-card{padding:20px 6px 16px;gap:6px}
+.opp-card .lvl.big{font-size:26px;letter-spacing:2px}
+.opp-card .nm{font-size:15px}
+
+/* لاندسكيب / شاشة قصيرة: كل حاجة أصغر والسطح يملأ الشاشة */
+@media (max-height:520px){
+  .hud-btn{width:34px;height:34px}
+  .hud-corner{gap:6px}
+  .score-pill{top:6px;padding:3px 13px}
+  .score-pill .pts{font-size:17px}
+  .room-badge{top:8px}
+  .game-seat.pos-top{top:50px}.game-seat.pos-left,.game-seat.pos-right{top:88px}
+  .game-seat.pos-me{bottom:116px}
+  .chain-zone{top:124px;bottom:112px}
+  #screen-game.mode-2v2 .chain-zone{top:124px}
+  .hand-rack{height:106px}
+  .hand{padding:15px 8px 2px}
+  .hand .tile{--u:39px}
+  .boneyard{bottom:116px}
+  .chat-fab{bottom:116px}
+  .chat-tray{bottom:158px}
+  .pass-stamp{bottom:150px;width:96px;height:96px;font-size:27px}
+  .side-choice{bottom:150px}
+  #screen-home{padding:16px 22px}
+  .game-title h1{font-size:42px}
+  .menu-btns{flex-direction:row;max-width:min(680px,94vw);margin-top:16px}
+  .menu-btns .gbtn{font-size:20px;padding:15px 10px}
+  .hang-sign{top:12px}
+  .room-code-big{font-size:36px}
+  .seat-pos-top{top:118px}
+  .seat-pos-bottom{bottom:170px}
+  .lobby-bottom{padding-bottom:14px}
+}
