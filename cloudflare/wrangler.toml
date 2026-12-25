@@ -1,0 +1,17 @@
+name = "ahmed-domino"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+# العميل الحالي كما هو من public/ (index.html, styles.css, app.js)
+[assets]
+directory = "./public"
+
+# Durable Object واحد يدير كل الغرف
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+# new_sqlite_classes مطلوبة للخطة المجانية
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Lobby"]
